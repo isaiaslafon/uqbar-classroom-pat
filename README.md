@@ -17,7 +17,6 @@ Documentation: [English](#english) · [Español](#español)
 - [Purpose](#purpose)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
-- [GitHub Client Configuration](#github-client-configuration)
 - [Courses](#courses)
 - [Groups](#groups)
 - [Assignments](#assignments)
@@ -77,7 +76,7 @@ Before using Classroom, you need:
 - **Python 3.14 or newer**.
 - A **GitHub organization** that will contain the course repositories.
 - A GitHub account with sufficient administrative permissions in that organization.
-- A [GitHub OAuth App](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) configured for the application.
+- A [GitHub PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) configured for the application.
 
 The GitHub user used by Classroom must have the permissions required to create repositories, manage teams and memberships, and perform the other administrative operations required by the application.
 
@@ -102,7 +101,6 @@ classroom --help
 Each command also provides its own help:
 
 ```bash
-classroom client --help
 classroom login --help
 classroom logout --help
 classroom whoami --help
@@ -121,48 +119,25 @@ classroom assignment --help
 
 ## GitHub Client Configuration
 
-Classroom uses a [GitHub OAuth App](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) to authenticate users.
+## Authentication
 
-### Create a GitHub OAuth App
+Classroom uses **Personal Access Tokens (PAT)** for GitHub authentication. This method is simpler, more secure, and works without a browser (ideal for containers and CI/CD).
 
-In GitHub, go to:
+### Getting a Personal Access Token
 
-https://github.com/settings/developers
+1. Go to https://github.com/settings/tokens
+2. Click "Generate new token (classic)"
+3. Give it a name (e.g., "classroom-cli")
+4. Select the following scopes:
+   - ✅ `repo` (all)
+   - ✅ `admin:org` (read and write)
+5. Generate and **COPY** the token (you won't see it again)
 
-and open **OAuth Apps**.
-
-Create a new OAuth App and configure the application according to the authentication flow used by Classroom.
-
-GitHub provides a **Client ID** and **Client Secret** for the application.
-
-The Client ID and Client Secret can then be configured with:
-
-```bash
-classroom client CLIENT_ID CLIENT_SECRET
-```
-
-For example:
+### Login
 
 ```bash
-classroom client my-client-id my-client-secret
-```
-
-The configured client ID can be inspected with:
-
-```bash
-classroom client
-```
-
-The client secret can be explicitly requested with:
-
-```bash
-classroom client --show-secret
-```
-
-Both values can be removed with:
-
-```bash
-classroom client --delete
+classroom login
+# You will be prompted to paste your token
 ```
 
 ### Local storage
@@ -187,12 +162,14 @@ The authenticated user can be checked with:
 
 ```bash
 classroom whoami
+# Shows the authenticated GitHub user
 ```
 
 To log out:
 
 ```bash
 classroom logout
+# Removes the token from local storage
 ```
 
 There is an important detail about the authentication mechanism. Classroom uses the browser as the authentication agent, so the login information is associated with both Classroom and the browser.

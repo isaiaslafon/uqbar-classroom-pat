@@ -1,31 +1,20 @@
-import requests
 import logging
-
-from .client import client_config
-from .secrets import client_key, login_key
-
+from .secrets import login_key
 
 def logout():
-    token = login_key.get()
-    
-    client_id = client_config.get()
-    client_secret = client_key.get()
-
-    try:
-        response = requests.delete(
-            f"https://api.github.com/applications/{client_id}/token",
-            auth=(client_id, client_secret),
-            headers={
-                "Accept": "application/vnd.github+json",
-            },
-            json={
-                "access_token": token,
-            },
-        )
-
-        response.raise_for_status()
-        logging.info("GitHub token revoked.")
-
-    finally:
+    """Logout eliminando el token de memoria"""
+    if login_key.is_logged_in():
+        user_info = login_key.get_user_info()
+        username = user_info['login'] if user_info else "unknown"
+        
+        confirm = input(f"Are you sure you want to logout '{username}'? (y/N): ").strip().lower()
+        if confirm != 'y':
+            print("Logout cancelled.")
+            return
+        
         login_key.delete()
-        logging.info("Local token removed.")
+        logging.info(f"✅ Logged out successfully (token removed from memory)")
+        print(f"\n✅ Session ended for '{username}'. Token cleared from memory.")
+    else:
+        logging.warning("ℹ️  No active session found")
+        print("\nℹ️  You are not logged in.")

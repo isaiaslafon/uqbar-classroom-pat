@@ -1,74 +1,55 @@
 from .commandBuilder import CommandBuilder, line_file
 from .login import login
-from.client import client
 from .logout import logout
 from .whoami import whoami
 from .course import course
-from .assigment import assignment
+from .assignment import assignment
 from .groups import groups
 
 import textwrap
 DEFAULT_GROUPING = "group"
 
-  
 def main():
     builder = CommandBuilder()
-    (builder.addCommand(client, help="Handle GitHub client id and secret (set/get/delete)", epilog=_client_epilog())
-        .add_argument("id", nargs="?", help="The github client id") \
-        .add_argument("secret", nargs="?", metavar="SECRET",help="The github client secret") 
-        .add_argument("--delete",action="store_true",help="Delete the client secret from keyring")
-        .add_argument("--show-secret",action="store_true",help="show the secret"))
-    builder.addCommand(login, help="github login")
-    builder.addCommand(logout, help="github logout")
-    builder.addCommand(whoami, help="show data about current github user")
+        
+    builder.addCommand(login, help="GitHub login using Personal Access Token")
+    builder.addCommand(logout, help="GitHub logout (removes token)")
+    builder.addCommand(whoami, help="Show current GitHub user info")
+    
     (builder.addCommand(course, help="Handle a course", epilog=_course_epilog())
         .add_argument("--organization", "-o", help="GitHub organization name")
-        .add_argument("--year", "-y",  help="Academic year")
-        .add_argument("--semester","-s",  help="Academic semester")
+        .add_argument("--year", "-y", help="Academic year")
+        .add_argument("--semester","-s", help="Academic semester")
         .add_argument("--course","-c", help="Course section number")
-        .add_argument("--update","-u",  action="store_true", help="Update an existing course")
+        .add_argument("--update","-u", action="store_true", help="Update an existing course")
         .add_argument("--delete", action="store_true", help="Delete the course")
         .add_argument("--set-current", action="store_true", help="Set this course as the current course")
         .add_argument("--unset", action="store_true", help="Clear the current course")
         .add_argument("--untrack", action="store_true", help="Remove the course from the local configuration")
         .add_argument("roster", nargs="?", type=line_file, help="Path to a file containing GitHub student accounts, one account per line"))
+    
     (builder.addCommand(assignment, help="Handle an assignment", epilog=_assignment_epilog())
         .add_argument("--organization", "-o", help="GitHub organization name")
         .add_argument("--year", "-y", help="Academic year")
-        .add_argument("--semester", "-s", help="Academic semester")
-        .add_argument("--course", "-c", help="Course section number")
+        .add_argument("--semester","-s", help="Academic semester")
+        .add_argument("--course","-c", help="Course section number")
         .add_argument("--template", "-t", help="GitHub template repository URL")
         .add_argument("--name", "-n", help="Assignment name")
         .add_argument("--private", action="store_true", help="Create private repositories")
         .add_argument("--user", "-u", nargs="+", help="GitHub usernames to process instead of the course students. Useful for teachers")
         .add_argument("--group", nargs="?", const=DEFAULT_GROUPING, help="Create group repositories, optionally specifying the grouping"))
-    (builder.addCommand(groups,help="Handle the groups of a course",epilog=_groups_epilog())
+    
+    (builder.addCommand(groups, help="Handle the groups of a course", epilog=_groups_epilog())
         .add_argument("--organization", "-o", help="GitHub organization name")
         .add_argument("--year", "-y", help="Academic year")
-        .add_argument("--semester", "-s", help="Academic semester")
-        .add_argument("--course", "-c", help="Course section number")
+        .add_argument("--semester","-s", help="Academic semester")
+        .add_argument("--course","-c", help="Course section number")
         .add_argument("--grouping", "-g", default=DEFAULT_GROUPING, help="Group grouping name. Useful for using different sets of students for different assignments")
         .add_argument("--delete", action="store_true", help="Delete all groups in the grouping")
         .add_argument("--list-groupings", "-l", action="store_true", help="List groupings of the course")
-        .add_argument("roster",nargs="?",type=line_file,help="Path to a file containing GitHub usernames, one group per line with users separated by spaces",
-        ))    
+        .add_argument("roster", nargs="?", type=line_file, help="Path to a file containing GitHub usernames, one group per line with users separated by spaces"))
+    
     builder.run()
-
-def _client_epilog():
-    return textwrap.dedent("""
-        Examples:
-            Save client secret:
-                classroom client my-id my-secret-value
-
-            Show current client id:
-                classroom client
-
-            Show current client id and secret:
-                classroom client --show-secret
-
-            Delete client id and secret:
-                classroom client --delete
-    """)
 
 def _course_epilog():
     return textwrap.dedent("""
