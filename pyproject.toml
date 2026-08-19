@@ -1,7 +1,7 @@
 [project]
 name = "classroom"
 version = "0.1.0"
-description = "GitHub course administration tool"
+description = "GitHub course administration tool (now with PAT authentication)"
 license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,4 +26,3 @@ where = ["src"]
 
 [project.scripts]
 classroom = "classroom.__main__:main"
-

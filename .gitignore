@@ -1,4 +1,55 @@
+# Entorno virtual
 .venv/
+venv/
+ENV/
+env/
+
+# Python
 __pycache__/
 *.pyc
-classroom.egg-info/
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.egg-info/
+
+# Configuración local de Classroom
+# (platformdirs crea estos directorios)
+.classroom/
+.config/classroom/
+.local/share/classroom/
+classroom.db
+*.sqlite3
+
+# Keyring (archivos de credenciales)
+.keyring/
+*.keyring
+keyring.cfg
+
+# Archivos de tokens (por si acaso)
+*.token
+*.secret
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Archivos de pruebas locales
+test_*.txt
+roster*.txt
+groups*.txt
+
+# Backup de config corrupta
+*.corrupt
